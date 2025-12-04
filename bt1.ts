@@ -54,21 +54,34 @@ console.log(protocolParameters)
 
 // --- LỆNH TẠO, KÝ VÀ GỬI GIAO DỊCH 
 
-// Create transaction
+// // Create transaction
+// const tx = await lucid.newTx()
+//     .payTo("addr_test1qq9mrj6gxeny2cl99thrd6wvv3vr8n3tvtxa78jgdxegjp3p4neh4ew5j446xthascrs6t6k3x48jqum62yq06gf8wkslw2scz", { lovelace: 1000000n }) 
+//     .commit();
+
+// console.log(`tx: ${tx}`); //hiển thị tx
+
+
+// // Sign transaction
+// const signedTx = await tx.sign().commit();
+// console.log(`signedTx: ${signedTx}`); //hiển thị tx
+
+// // Submit transaction
+// const txHash = await signedTx.submit();
+
+// // Print transaction hash
+// console.log(`Mã giao dịch là: ${txHash}`);
+
+const toAddress = "addr_test1qq9mrj6gxeny2cl99thrd6wvv3vr8n3tvtxa78jgdxegjp3p4neh4ew5j446xthascrs6t6k3x48jqum62yq06gf8wkslw2scz"
+const amount = 3000000n;
+const metadata = {msg: ["Hello C2VN_BK02. This is metadata 674"]};
+
 const tx = await lucid.newTx()
-    .payTo("addr_test1qq9mrj6gxeny2cl99thrd6wvv3vr8n3tvtxa78jgdxegjp3p4neh4ew5j446xthascrs6t6k3x48jqum62yq06gf8wkslw2scz", { lovelace: 1000000n }) 
-    .commit();
+.payTo(toAddress, {lovelace: amount})
+.attachMetadata(674, metadata)
+.commit();
 
-console.log(`tx: ${tx}`); //hiển thị tx
-
-
-// Sign transaction
 const signedTx = await tx.sign().commit();
-console.log(`signedTx: ${signedTx}`); //hiển thị tx
-
-// Submit transaction
 const txHash = await signedTx.submit();
-
-// Print transaction hash
 console.log(`Mã giao dịch là: ${txHash}`);
 
